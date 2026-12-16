@@ -389,6 +389,17 @@ impl<L> TrackSize<L> {
             TrackSize::FitContent(_) => false,
         }
     }
+
+    /// Check whether this is a flexible track, i.e. whether its max track sizing function is a
+    /// `<flex>` value.
+    pub fn is_flexible(&self) -> bool {
+        match *self {
+            TrackSize::Breadth(ref breadth) | TrackSize::Minmax(_, ref breadth) => {
+                matches!(*breadth, TrackBreadth::Flex(_))
+            },
+            TrackSize::FitContent(_) => false,
+        }
+    }
 }
 
 impl<L> Default for TrackSize<L> {

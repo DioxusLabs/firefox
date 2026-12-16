@@ -163,8 +163,11 @@ impl TrackRepeat<LengthPercentage, Integer> {
                         current_names = input.try_parse(parse_line_names).unwrap_or_default();
                         if let Ok(track_size) = input.try_parse(|i| TrackSize::parse(context, i)) {
                             if !track_size.is_fixed() {
-                                if is_auto {
-                                    // should be <fixed-size> for <auto-repeat>
+                                // css-grid-3 allows intrinsically sized tracks in
+                                // <auto-repeat>, but still not flexible ones.
+                                let allowed = !is_auto
+                                    || (allow_intrinsic_auto_repeat() && !track_size.is_flexible());
+                                if !allowed {
                                     return Err(ParseError::custom(
                                         StyleParseErrorKind::UnspecifiedError,
                                     ));
@@ -264,6 +267,11 @@ impl Parse for TrackList<LengthPercentage, Integer> {
             line_names: names.into(),
         })
     }
+}
+
+#[inline]
+fn allow_intrinsic_auto_repeat() -> bool {
+    crate::pref!("layout.css.grid-intrinsic-auto-repeat.enabled")
 }
 
 #[inline]

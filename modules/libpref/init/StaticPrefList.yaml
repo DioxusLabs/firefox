@@ -11546,6 +11546,16 @@
   value: false
   mirror: always
 
+# Whether intrinsically sized tracks are allowed in <auto-repeat>.
+# https://drafts.csswg.org/css-grid-3/#masonry-intrinsic-repeat
+# Whether this applies to grid layout and not just grid lanes is
+# https://github.com/w3c/csswg-drafts/issues/10915
+- name: layout.css.grid-intrinsic-auto-repeat.enabled
+  type: RelaxedAtomicBool
+  value: false
+  mirror: always
+  rust: true
+
 # Whether grid intrinsic sizing measures bsize contributions.
 # FIXME: Enable once bug 2075214 is solved.
 - name: layout.css.grid-intrinsic-sizing.measure-bsize
