@@ -16,6 +16,7 @@ prefs = [
   "layout.css.text-decoration-inset-percentage.enabled=true",
   "layout.css.link-parameters.enabled=true",
   "layout.css.ellipse-corners.enabled=true",
+  "layout.css.grid-intrinsic-auto-repeat.enabled=true",
 ]
 support-files = [
   "animation_utils.js",

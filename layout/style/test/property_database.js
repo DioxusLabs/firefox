@@ -13087,6 +13087,26 @@ gCSSProperties["grid-template-rows"] = {
   other_values: gCSSProperties["grid-template-columns"].other_values,
   invalid_values: gCSSProperties["grid-template-columns"].invalid_values,
 };
+if (IsCSSPropertyPrefEnabled("layout.css.grid-intrinsic-auto-repeat.enabled")) {
+  const intrinsicAutoRepeatValues = [
+    "repeat(auto-fill, auto)",
+    "repeat(auto-fit,auto)",
+    "repeat(auto-fill, fit-content(1px))",
+    "repeat(auto-fit, fit-content(1px))",
+    "repeat(auto-fill, min-content)",
+    "repeat(auto-fit,max-content)",
+    "repeat(auto-fit,minmax(auto,auto))",
+  ];
+  const gridTemplateColumns = gCSSProperties["grid-template-columns"];
+  gridTemplateColumns.invalid_values =
+    gridTemplateColumns.invalid_values.filter(
+      v => !intrinsicAutoRepeatValues.includes(v)
+    );
+  gridTemplateColumns.other_values.push(...intrinsicAutoRepeatValues);
+  gCSSProperties["grid-template-rows"].invalid_values =
+    gridTemplateColumns.invalid_values;
+}
+
 gCSSProperties["grid-template-areas"] = {
   domProp: "gridTemplateAreas",
   inherited: false,
